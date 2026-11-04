@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import torch
 
 from audit_data import load_rows
-from benchmark import finalise_rows, plot, summarise
+from benchmark import finalise_rows, generate, plot, summarise
 
 HERE = Path(__file__).resolve().parent
 
@@ -54,6 +54,57 @@ def main():
     assert [r["matches_baseline"] for r in rows] == [True, False, False]
     assert [r["first_divergence_token_0based"] for r in evidence] == [None, 1, 2]
     assert evidence[1]["token_ids"] == [1, 3]
+    # Drafter selection: verify which kwargs reach target.generate() for each
+    # mode, without a GPU. prompt-lookup must pass prompt_lookup_num_tokens and
+    # never assistant_model; the draft-model path must do the opposite.
+    class FakeOut:
+        def __getitem__(self, idx):
+            return SimpleNamespace(tolist=lambda: [7, 8, 9])
+
+    class FakeTarget:
+        def __init__(self):
+            self.seen = None
+
+        def generate(self, **kwargs):
+            self.seen = kwargs
+            return FakeOut()
+
+    class FakeDraft:
+        def __init__(self):
+            self.generation_config = SimpleNamespace()
+
+    fake_tok = SimpleNamespace(eos_token_id=0)
+    fake_inputs = {"input_ids": SimpleNamespace(shape=(1, 5))}
+    counter = SimpleNamespace(n=0)
+    # generate() synchronises around the timed region. This check is about which
+    # kwargs are built, not about timing, and must run on a machine with no GPU,
+    # so stub the sync here rather than weakening the measurement path.
+    real_sync = torch.cuda.synchronize
+    torch.cuda.synchronize = lambda *a, **k: None
+    try:
+
+        tgt = FakeTarget()
+        generate(tgt, fake_tok, fake_inputs, 16, counter, draft=None, k=4,
+                 prompt_lookup=True, max_ngram=3)
+        assert tgt.seen["prompt_lookup_num_tokens"] == 4, tgt.seen
+        assert tgt.seen["max_matching_ngram_size"] == 3, tgt.seen
+        assert "assistant_model" not in tgt.seen, "prompt-lookup must not load a draft model"
+
+        tgt, drf = FakeTarget(), FakeDraft()
+        generate(tgt, fake_tok, fake_inputs, 16, counter, draft=drf, k=4, prompt_lookup=False)
+        assert tgt.seen["assistant_model"] is drf, tgt.seen
+        assert "prompt_lookup_num_tokens" not in tgt.seen, tgt.seen
+        # the draft strategy must still be pinned on every call
+        assert drf.generation_config.num_assistant_tokens == 4
+        assert drf.generation_config.assistant_confidence_threshold == 0.0
+
+        tgt = FakeTarget()
+        generate(tgt, fake_tok, fake_inputs, 16, counter, draft=None, k=0, prompt_lookup=True)
+        assert "prompt_lookup_num_tokens" not in tgt.seen, "k=0 must stay a plain baseline"
+        assert "assistant_model" not in tgt.seen, tgt.seen
+    finally:
+        torch.cuda.synchronize = real_sync
+
     probe_path = HERE / "analysis" / "correctness_probe.json"
     if probe_path.exists():
         probe = json.loads(probe_path.read_text(encoding="utf-8"))
@@ -63,7 +114,8 @@ def main():
         assert int(tensors["speculative_processed"].argmax()) == scores["speculative_selected_id"]
         assert probe["baseline_repeat_matches"] and probe["speculative_repeat_matches"]
         assert scores["argmax_reconstruction_matches"] and probe["same_cache_shape_control"]["rank_changed"]
-    print("PASS: source/notebook compilation, real-data aggregation, per-output screening and divergence evidence.")
+    print("PASS: compilation, real-data aggregation, per-output screening, "
+          "divergence evidence and drafter-mode kwargs.")
     print("Derived charts saved to analysis/. No models or GPU experiments were run.")
 
 

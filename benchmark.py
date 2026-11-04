@@ -167,10 +167,20 @@ GREEDY = dict(do_sample=False, temperature=None, top_p=None, top_k=None)
 
 
 @torch.inference_mode()
-def generate(target, tok, inputs, max_new, counter, draft=None, k=None, rep_penalty=1.05):
+def generate(target, tok, inputs, max_new, counter, draft=None, k=None, rep_penalty=1.05,
+             prompt_lookup=False, max_ngram=3):
+    """k=0/None -> plain decoding. k>0 -> speculation, by one of two drafters:
+      draft model      : a second network proposes k tokens (assistant_model)
+      prompt lookup    : an n-gram search over the current sequence proposes k
+                         tokens with no model forward at all, so the per-round
+                         draft cost is near zero rather than c times a target pass.
+    Both are verified by the same target forward, so tau stays comparable."""
     kwargs = dict(max_new_tokens=max_new, pad_token_id=tok.eos_token_id,
                   repetition_penalty=rep_penalty, **GREEDY)
-    if draft is not None:
+    if prompt_lookup and k:
+        kwargs["prompt_lookup_num_tokens"] = int(k)
+        kwargs["max_matching_ngram_size"] = int(max_ngram)
+    elif draft is not None:
         set_draft_strategy(draft, k)
         kwargs["assistant_model"] = draft
     counter.n = 0
@@ -227,6 +237,11 @@ def main():
     ap.add_argument("--rep-penalty", type=float, default=1.05,
                     help="repetition_penalty for target/assisted decoding. 1.0 removes the penalty but the 3B "
                          "loops in Urdu; 1.05 = Qwen's own setting for the target (default)")
+    ap.add_argument("--drafter", choices=["model", "prompt-lookup"], default="model",
+                    help="model: a 0.5B draft network. prompt-lookup: n-gram search over the "
+                         "sequence, no draft forward, so draft cost per round is ~0")
+    ap.add_argument("--max-ngram", type=int, default=3,
+                    help="max n-gram length for --drafter prompt-lookup")
     ap.add_argument("--out", default="results_new")
     args = ap.parse_args()
     if args.repeats < 1 or args.max_new < 1 or (args.limit is not None and args.limit < 1):
@@ -235,6 +250,9 @@ def main():
         ap.error("k values must be positive and distinct")
     if any(lang not in LANG_NAMES for lang in args.langs) or len(set(args.langs)) != len(args.langs):
         ap.error("langs must be distinct values from en, hi, ur")
+    if args.max_ngram < 1:
+        ap.error("max-ngram must be positive")
+    use_lookup = args.drafter == "prompt-lookup"
     out_dir = HERE / args.out
     if (out_dir / "raw.csv").exists():
         ap.error("Output already contains measurements; choose a new --out folder")
@@ -246,8 +264,12 @@ def main():
     tok = AutoTokenizer.from_pretrained(args.target)
     print(f"Loading target {args.target} ...")
     target = load(args.target)
-    print(f"Loading draft  {args.draft} ...")
-    draft = load(args.draft)
+    if use_lookup:
+        draft = None
+        print("Drafter: prompt-lookup (n-gram). No draft model is loaded.")
+    else:
+        print(f"Loading draft  {args.draft} ...")
+        draft = load(args.draft)
 
     used = torch.cuda.memory_allocated() / 2**30
     total = torch.cuda.get_device_properties(0).total_memory / 2**30
@@ -262,11 +284,22 @@ def main():
     # Warm-up (CUDA kernels, caches) - not measured.
     warm = encode(tok, "Hello, how are you?")
     generate(target, tok, warm, 32, counter, rep_penalty=args.rep_penalty)
-    generate(target, tok, warm, 32, counter, draft, k=args.k[0], rep_penalty=args.rep_penalty)
+    generate(target, tok, warm, 32, counter, draft, k=args.k[0], rep_penalty=args.rep_penalty,
+             prompt_lookup=use_lookup, max_ngram=args.max_ngram)
 
     print("\nCalibrating end-to-end generation cost per token (batch 1) ...")
     calibration_samples = {}
-    t_pass, d_pass, c = calibrate_pass_cost(target, draft, tok, counter,
+    if use_lookup:
+        # No draft network exists, so there is no draft forward to calibrate. c is
+        # set to 0 to mean "no draft model pass per round", NOT "drafting is free":
+        # the n-gram search still costs host time, which lands in the measured
+        # speculative throughput rather than in c.
+        t_pass, _d, _c = calibrate_pass_cost(target, target, tok, counter,
+                                             rep_penalty=args.rep_penalty,
+                                             samples=calibration_samples)
+        d_pass, c = 0.0, 0.0
+    else:
+        t_pass, d_pass, c = calibrate_pass_cost(target, draft, tok, counter,
                                          rep_penalty=args.rep_penalty, samples=calibration_samples)
     k0 = args.k[0]
     print(f"  target {t_pass * 1e3:.1f} ms/pass | draft {d_pass * 1e3:.1f} ms/pass | c = {c:.2f}")
@@ -307,8 +340,10 @@ def main():
         for lang, i, k in order:
             inputs = encode(tok, prompts[lang][i])
             ids, dt, passes = generate(target, tok, inputs, args.max_new, counter,
-                                       draft=(draft if k else None), k=(k or None),
-                                       rep_penalty=args.rep_penalty)
+                                       draft=(draft if (k and not use_lookup) else None),
+                                       k=(k or None), rep_penalty=args.rep_penalty,
+                                       prompt_lookup=(use_lookup and bool(k)),
+                                       max_ngram=args.max_ngram)
             key = (lang, i)
             if k == 0 and key not in canonical:
                 canonical[key] = ids
@@ -317,6 +352,7 @@ def main():
             ids_by_row.append(ids)
             rows.append(dict(
                 repeat=rep, lang=lang, prompt_id=i, k=k,
+                drafter=("none" if k == 0 else args.drafter),
                 mode=("baseline" if k == 0 else f"spec_k{k}"),
                 tokens=len(ids), sec=dt, tps=len(ids) / dt,
                 passes=passes, tau=tau,
@@ -367,6 +403,9 @@ def summarise(rows, args, gpu, t_pass, d_pass, c):
         gpu=gpu, target=args.target, draft=args.draft, max_new=args.max_new,
         repeats=args.repeats, seed=args.seed, k_sweep=args.k,
         rep_penalty=args.rep_penalty,
+        drafter=getattr(args, "drafter", "model"),
+        max_ngram=(getattr(args, "max_ngram", None)
+                   if getattr(args, "drafter", "model") == "prompt-lookup" else None),
         target_ms_per_pass=round(t_pass * 1e3, 2),
         draft_ms_per_pass=round(d_pass * 1e3, 2),
         c=round(c, 3),
