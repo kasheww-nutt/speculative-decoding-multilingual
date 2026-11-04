@@ -16,3 +16,6 @@ results_gate/
 # render scratch and slide working files
 tmp/
 ppt/
+
+# large installers that landed in this folder, not project files
+*.exe
