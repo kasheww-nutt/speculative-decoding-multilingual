@@ -321,9 +321,9 @@ def main():
                     python=platform.python_version(), torch=torch.__version__,
                     transformers=transformers.__version__, cuda=torch.version.cuda,
                     args=vars(args), target_revision=getattr(target.config, "_commit_hash", None),
-                    draft_revision=getattr(draft.config, "_commit_hash", None),
+                    draft_revision=getattr(draft.config, "_commit_hash", None) if draft is not None else None,
                     target_generation_config=target.generation_config.to_dict(),
-                    draft_generation_config=draft.generation_config.to_dict(),
+                    draft_generation_config=draft.generation_config.to_dict() if draft is not None else None,
                     calibration="median of three 64-token generations per model; includes prefill",
                     calibration_seconds_per_token=calibration_samples,
                     measurement="synchronized end-to-end generation, tokenization excluded")
