@@ -52,10 +52,10 @@ should sit near 1. That is still worth measuring, for two reasons:
 - It is a **direct test of the cost model.** If `c` really is the binding term, a near-zero-cost
   drafter should move the speedup toward 1.0 even at low acceptance. If it does not, the cost
   model is incomplete and `DATA_REVIEW.md`'s 8.3% approximation error is hiding something.
-- [Paudel et al. 2026](https://arxiv.org/abs/2605.30580) report that across eleven low-resource
-  languages, n-gram drafters had **lower acceptance but still large speed-ups**, because drafting
-  is so much cheaper. Our task differs from theirs (translation), so this is a hypothesis to test,
-  not a result to cite as ours.
+- [Paudel et al. 2026](https://arxiv.org/abs/2605.30580) (v3, nine low-resource and four
+  high-resource languages) report **moderate** speed-ups from weaker n-gram drafters, because
+  drafting is so cheap. Their n-gram models are not the same method as prompt lookup, so this is a
+  hypothesis to test, not a result to cite as ours.
 
 **Settles:** whether draft cost or draft quality is the dominant term on this hardware.
 **Does not settle:** anything about the Urdu result — prompt lookup has no language model in it.
@@ -65,16 +65,17 @@ should sit near 1. That is still worth measuring, for two reasons:
 ## 2. K=1 and odd K — closes a stated gap, ~15 min
 
 Only K ∈ {2,4,6,8} was measured. K=1 is the cheapest possible speculation and the most likely
-to win under a high `c`: break-even is `tau > 1.668` and measured pooled tau at K=2 was already
-2.157 (en) / 2.159 (hi) / 1.756 (ur).
+to win under a high `c`: the approximate break-even is `tau > 1 + c = 1.668`. Pooled tau at K=2 was
+2.157 (en) / 2.159 (hi) / 1.756 (ur), but those are K=2 values. K=1 tau is unmeasured, cannot exceed
+2, and should be lower than at K=2, so these numbers do not show that K=1 would win.
 
 ```bash
 python benchmark.py --k 1 2 3 --repeats 3
 ```
 
 **Settles:** replaces "no tested K wins" with a claim covering the full plausible range.
-Note Urdu's 1.756 at K=2 sits *below* the K=1 break-even of 1.668 only narrowly — K=1 is the one
-setting where Urdu might behave differently from the trend.
+Urdu's K=2 tau (1.756) is *above* 1.668 but well below the K=2 break-even of 2.336. Only a K=1 run can
+say which side of 1.668 its K=1 tau falls on.
 **Does not settle:** causality, correctness, or scope.
 
 ---
@@ -134,7 +135,9 @@ though both use the same 151665-token tokenizer — the larger checkpoints pad t
 matrix. Pairing them forces Universal Assisted Decoding, which re-tokenizes between models and
 is a different algorithm, not comparable to these numbers.
 
-Verified by the error raised on Kaggle, and by reading the version check in the installed source.
+The vocabulary sizes were read from each `Qwen2.5-*-Instruct` `config.json` on Hugging Face on
+22 December 2026. The mismatch error was seen on Kaggle, and the equality check was read in the
+installed transformers source.
 
 **If pursued:** needs a family where a small and a large checkpoint share `vocab_size`, and
 enough VRAM to hold the target whole on one device. Splitting a target across two GPUs adds
@@ -207,9 +210,10 @@ hardware, and between them they close the largest stated gap in `DATA_REVIEW.md`
   experiment used batch size 1 on one TPU-v4 with T5-XXL; model pair, task and hardware differ
   from ours.
 - Chen et al., *Accelerating Large Language Model Decoding with Speculative Sampling*, 2023.
-- Paudel, Ginn, De Nardi, Palmer, *Speculative Decoding Across Languages*, 2026 —
-  [arXiv:2605.30580](https://arxiv.org/abs/2605.30580). Low acceptance across eleven low-resource
-  languages; compares distillation, monolingual finetuning and n-gram drafters.
+- Paudel, Ginn, De Nardi, Palmer, *Speculative Decoding and the Curse of Multilinguality*, 2026 —
+  [arXiv:2605.30580](https://arxiv.org/abs/2605.30580) (v3; v1 was titled *Speculative Decoding
+  Across Languages*). Nine low-resource and four high-resource languages, including Hindi; moderate
+  evidence of weaker drafting in low-resource languages; tests distillation and n-gram drafters.
 - Yi et al., *Towards Fast Multilingual LLM Inference: Speculative Decoding and Specialized
   Drafters*, EMNLP 2024.
 - Li et al., *EAGLE-3*, 2025 — [arXiv:2503.01840](https://arxiv.org/html/2503.01840v3).
