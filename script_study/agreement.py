@@ -10,6 +10,7 @@ Fixed before any pilot result was seen:
   primary test    two-sided exact paired sign-flip test over sentences
   interval        95% bootstrap over sentences
   target effect   5 percentage points
+The Qwen2.5 pair is primary; other model pairs are replications.
 Vocabulary groups and the unfamiliarity measure (target bits per character)
 are descriptive. Refuses to run until a bilingual reader has filled in the CSV.
 """
@@ -45,17 +46,42 @@ def boot_ci(d, n=10_000):
     return [float(x) for x in np.percentile(m, [2.5, 97.5])]
 
 
+def load_sheet(path):
+    """Approved rows only. Refuses a sheet with any unreviewed sentence."""
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    answer = [r["same_words_yes_no"].strip().lower() for r in rows]
+    todo = [r["id"] for r, a in zip(rows, answer) if a not in ("yes", "no")]
+    if todo:
+        raise SystemExit(f"not reviewed yet: sentences {', '.join(todo)}")
+    kept = [r for r, a in zip(rows, answer) if a == "yes"]
+    if len(kept) < 2:
+        raise SystemExit("need at least two approved sentences")
+    for r in kept:
+        for s in SCRIPTS:
+            r[s] = unicodedata.normalize("NFC", r[s].strip())
+    return kept
+
+
+def load_model(name):
+    import torch
+    from transformers import AutoModelForCausalLM
+    return AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.float16).to("cuda").eval()
+
+
 def score(model_name, texts):
     """Per text: top-1 id at each position, and total bits for tokens 1..T-1."""
     import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(model_name)
-    model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=torch.float16).to("cuda").eval()
+    model = load_model(model_name)
     out = []
     with torch.inference_mode():
         for t in texts:
             ids = tok(t, return_tensors="pt").input_ids.to("cuda")
             logits = model(ids).logits[0, :-1].float()
+            if not torch.isfinite(logits).all():
+                raise SystemExit(f"{model_name}: non-finite logits in FP16")
             nll = torch.nn.functional.cross_entropy(logits, ids[0, 1:], reduction="sum")
             out.append(dict(ids=ids[0].tolist(), top1=logits.argmax(-1).tolist(),
                             bits=float(nll) / np.log(2)))
@@ -74,14 +100,8 @@ def main():
     a = ap.parse_args()
     if Path(a.out).exists():
         ap.error("output exists; choose a new --out")
-    rows = list(csv.DictReader(open(a.data, encoding="utf-8-sig")))
-    todo = [r["id"] for r in rows if r["same_words_yes_no"].strip().lower() not in ("yes", "no")]
-    if todo:
-        ap.error(f"not reviewed yet: sentences {', '.join(todo)}")
-    kept = [r for r in rows if r["same_words_yes_no"].strip().lower() == "yes"]
-    if len(kept) < 2:
-        ap.error("need at least two approved sentences")
-    texts = [unicodedata.normalize("NFC", r[s].strip()) for r in kept for s in SCRIPTS]
+    kept = load_sheet(a.data)
+    texts = [r[s] for r in kept for s in SCRIPTS]
     big, small = score(a.target, texts), score(a.draft, texts)
     assert all(b["ids"] == s["ids"] for b, s in zip(big, small)), "tokenizers differ"
 
