@@ -10,6 +10,9 @@ Fixed before any pilot result was seen:
   primary test    two-sided exact paired sign-flip test over sentences
   interval        95% bootstrap over sentences
   target effect   5 percentage points
+  key secondary   the same test on 'shared' everyday sentences only, which read
+                  naturally in both scripts (added after the naturalness scores,
+                  before any model result)
 The Qwen2.5 pair is primary; other model pairs are replications.
 Vocabulary groups and the unfamiliarity measure (target bits per character)
 are descriptive. Refuses to run until a bilingual reader has filled in the CSV.
@@ -128,6 +131,10 @@ def main():
                       for k in ("agreement", "tokens", "target_bits_per_char")}
     summary["difference_by_vocab"] = {v: float(np.mean(diff([x for x in items if x["vocab"] == v])))
                                       for v in sorted({x["vocab"] for x in items})}
+    shared = diff([x for x in items if x["vocab"] == "shared"])
+    if len(shared) >= 2:
+        summary["shared_only"] = dict(n=len(shared), mean_difference=float(np.mean(shared)),
+                                      ci95=boot_ci(shared), p_sign_flip=sign_flip_p(shared))
     Path(a.out).write_text(json.dumps(dict(summary=summary, items=items), indent=1), encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
