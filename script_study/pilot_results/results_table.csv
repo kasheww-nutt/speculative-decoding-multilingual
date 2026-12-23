@@ -1,0 +1,4 @@
+pair,agree Hindi script,agree Urdu script,difference,95% range,p,everyday only: difference,everyday only: 95% range,everyday only: p,tau Hindi script,tau Urdu script,speedup Hindi script,speedup Urdu script
+qwen2.5,0.562,0.418,0.143,"[0.104, 0.184]",0.0,0.16,"[0.1, 0.222]",0.002,2.14,1.88,0.9,0.79
+qwen3,0.603,0.45,0.153,"[0.102, 0.202]",0.0001,0.138,"[0.072, 0.198]",0.0078,1.82,1.79,0.7,0.64
+bloom,0.541,0.369,0.171,"[0.11, 0.231]",0.0001,0.167,"[0.076, 0.26]",0.0117,1.61,1.69,0.92,1.0

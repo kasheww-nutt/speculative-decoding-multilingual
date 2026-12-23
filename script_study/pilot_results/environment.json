@@ -1,0 +1,20 @@
+{
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "transformers": "4.57.6",
+  "python": "3.13.16",
+  "pairs": {
+    "qwen2.5": [
+      "Qwen/Qwen2.5-3B-Instruct",
+      "Qwen/Qwen2.5-0.5B-Instruct"
+    ],
+    "qwen3": [
+      "Qwen/Qwen3-4B",
+      "Qwen/Qwen3-0.6B"
+    ],
+    "bloom": [
+      "bigscience/bloom-3b",
+      "bigscience/bloom-560m"
+    ]
+  }
+}

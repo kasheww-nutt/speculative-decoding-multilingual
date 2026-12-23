@@ -1,0 +1,14 @@
+{
+  "setup_agreement_qwen2.5": "ok",
+  "setup_speed_qwen2.5": "ok",
+  "setup_agreement_qwen3": "ok",
+  "setup_speed_qwen3": "ok",
+  "setup_agreement_bloom": "ok",
+  "setup_speed_bloom": "ok",
+  "agreement_qwen2.5": "ok",
+  "agreement_qwen3": "ok",
+  "agreement_bloom": "ok",
+  "speed_qwen2.5": "ok",
+  "speed_qwen3": "ok",
+  "speed_bloom": "ok"
+}
