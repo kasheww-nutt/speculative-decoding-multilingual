@@ -1,0 +1,541 @@
+﻿id,reviewer,same_words,devanagari_natural,perso_arabic_natural,comment,sentence_edited_after_review
+21,gemini,yes,5,5,none,no
+21,chatgpt,yes,5,5,none,no
+21,muse,yes,5,5,none,no
+22,gemini,yes,5,5,none,no
+22,chatgpt,yes,5,5,none,no
+22,muse,yes,5,5,none,no
+23,gemini,yes,5,5,none,no
+23,chatgpt,yes,5,5,none,no
+23,muse,yes,5,5,none,no
+24,gemini,yes,5,5,none,no
+24,chatgpt,yes,5,5,none,no
+24,muse,yes,5,5,none,no
+25,gemini,yes,5,5,none,no
+25,chatgpt,yes,5,5,none,no
+25,muse,yes,5,5,none,no
+26,gemini,yes,5,5,none,no
+26,chatgpt,yes,5,5,none,no
+26,muse,yes,5,5,none,no
+27,gemini,yes,5,5,none,no
+27,chatgpt,yes,5,5,none,no
+27,muse,yes,5,5,none,no
+28,gemini,yes,5,5,none,no
+28,chatgpt,yes,5,5,none,no
+28,muse,yes,5,5,none,no
+29,gemini,yes,5,5,none,no
+29,chatgpt,yes,5,5,none,no
+29,muse,yes,5,5,none,no
+30,gemini,yes,5,5,none,no
+30,chatgpt,yes,5,5,none,no
+30,muse,yes,5,5,none,no
+31,gemini,yes,5,5,none,no
+31,chatgpt,yes,5,5,none,no
+31,muse,yes,5,5,none,no
+32,gemini,yes,5,5,none,no
+32,chatgpt,yes,5,5,none,no
+32,muse,yes,5,5,none,no
+33,gemini,yes,5,5,none,no
+33,chatgpt,yes,5,5,none,no
+33,muse,yes,5,5,none,no
+34,gemini,yes,5,5,none,no
+34,chatgpt,yes,5,5,none,no
+34,muse,yes,5,5,none,no
+35,gemini,yes,5,5,none,no
+35,chatgpt,yes,5,5,none,no
+35,muse,yes,5,4,none,no
+36,gemini,yes,5,5,none,no
+36,chatgpt,yes,5,5,none,no
+36,muse,yes,5,5,none,no
+37,gemini,yes,5,5,none,no
+37,chatgpt,yes,5,5,none,no
+37,muse,yes,5,5,none,no
+38,gemini,yes,5,5,none,no
+38,chatgpt,yes,5,5,none,no
+38,muse,yes,5,5,none,no
+39,gemini,yes,5,5,none,no
+39,chatgpt,yes,5,5,none,no
+39,muse,yes,5,5,none,no
+40,gemini,yes,5,5,none,no
+40,chatgpt,yes,5,5,none,no
+40,muse,yes,5,5,none,no
+41,gemini,yes,5,5,none,no
+41,chatgpt,yes,5,5,none,no
+41,muse,yes,5,5,none,no
+42,gemini,yes,5,5,none,yes
+42,chatgpt,yes,4,4,Missing sentence break in both scripts. है चलो → है। चलो and ⁧ہے چلو⁩ → ⁧ہے۔ چلو⁩,yes
+42,muse,yes,5,5,none,yes
+43,gemini,yes,5,5,none,yes
+43,chatgpt,yes,4,4,Missing break before the question. रही क्या → रही। क्या and ⁧رہی کیا⁩ → ⁧رہی۔ کیا⁩,yes
+43,muse,yes,5,5,none,yes
+44,gemini,yes,5,5,none,no
+44,chatgpt,yes,5,5,none,no
+44,muse,yes,5,5,none,no
+45,gemini,yes,5,5,none,no
+45,chatgpt,yes,5,5,none,no
+45,muse,yes,5,5,none,no
+46,gemini,yes,5,5,none,no
+46,chatgpt,yes,5,5,none,no
+46,muse,yes,5,5,none,no
+47,gemini,yes,5,5,none,no
+47,chatgpt,yes,5,5,none,no
+47,muse,yes,5,5,none,no
+48,gemini,yes,5,5,none,no
+48,chatgpt,yes,5,5,none,no
+48,muse,yes,5,5,none,no
+49,gemini,yes,5,5,none,no
+49,chatgpt,yes,5,5,none,no
+49,muse,yes,5,5,none,no
+50,gemini,yes,5,5,none,no
+50,chatgpt,yes,5,5,none,no
+50,muse,yes,5,5,none,no
+51,gemini,yes,5,5,none,no
+51,chatgpt,yes,5,5,none,no
+51,muse,yes,5,5,none,no
+52,gemini,yes,5,5,none,no
+52,chatgpt,yes,5,5,none,no
+52,muse,yes,5,5,none,no
+53,gemini,yes,5,5,none,no
+53,chatgpt,yes,5,5,none,no
+53,muse,yes,5,5,none,no
+54,gemini,yes,5,5,none,no
+54,chatgpt,yes,5,5,none,no
+54,muse,yes,5,5,none,no
+55,gemini,yes,5,5,none,no
+55,chatgpt,yes,5,5,none,no
+55,muse,yes,5,5,none,no
+56,gemini,yes,5,5,none,no
+56,chatgpt,yes,5,5,none,no
+56,muse,yes,5,5,none,no
+57,gemini,yes,5,5,none,yes
+57,chatgpt,yes,4,4,"Missing clause break. लो फिर → लो, फिर and ⁧لو پھر⁩ → ⁧لو، پھر⁩",yes
+57,muse,yes,5,5,none,yes
+58,gemini,yes,5,5,none,no
+58,chatgpt,yes,5,5,none,no
+58,muse,yes,5,5,none,no
+59,gemini,yes,5,5,none,no
+59,chatgpt,yes,5,5,none,no
+59,muse,yes,5,5,none,no
+60,gemini,yes,5,5,none,no
+60,chatgpt,yes,5,5,none,no
+60,muse,yes,5,4,none,no
+61,gemini,yes,5,5,none,no
+61,chatgpt,yes,5,5,none,no
+61,muse,yes,5,5,none,no
+62,gemini,yes,5,5,none,no
+62,chatgpt,yes,5,5,none,no
+62,muse,yes,5,5,none,no
+63,gemini,yes,5,5,none,no
+63,chatgpt,yes,5,5,none,no
+63,muse,yes,5,5,none,no
+64,gemini,yes,5,5,none,no
+64,chatgpt,yes,4,4,none,no
+64,muse,yes,5,5,none,no
+65,gemini,yes,5,5,none,no
+65,chatgpt,yes,5,5,none,no
+65,muse,yes,5,5,none,no
+66,gemini,yes,5,5,none,no
+66,chatgpt,yes,5,5,none,no
+66,muse,yes,5,5,none,no
+67,gemini,yes,5,5,none,no
+67,chatgpt,yes,5,5,none,no
+67,muse,yes,5,5,none,no
+68,gemini,yes,5,5,none,no
+68,chatgpt,yes,4,4,none,no
+68,muse,yes,5,5,none,no
+69,gemini,yes,5,5,none,no
+69,chatgpt,yes,5,5,none,no
+69,muse,yes,5,5,none,no
+70,gemini,yes,5,5,none,no
+70,chatgpt,yes,5,5,none,no
+70,muse,yes,5,5,none,no
+71,gemini,yes,5,5,none,no
+71,chatgpt,yes,5,5,none,no
+71,muse,yes,5,5,none,no
+72,gemini,yes,5,5,none,no
+72,chatgpt,yes,5,5,none,no
+72,muse,yes,5,5,none,no
+73,gemini,yes,5,5,none,no
+73,chatgpt,yes,5,5,none,no
+73,muse,yes,5,5,none,no
+74,gemini,yes,5,5,none,no
+74,chatgpt,yes,5,5,none,no
+74,muse,yes,5,5,none,no
+75,gemini,yes,5,5,none,yes
+75,chatgpt,yes,4,4,"Missing clause break. है बाक़ी → है, बाक़ी and ⁧ہے باقی⁩ → ⁧ہے، باقی⁩",yes
+75,muse,yes,5,5,none,yes
+76,gemini,yes,5,5,none,no
+76,chatgpt,yes,5,5,none,no
+76,muse,yes,5,5,none,no
+77,gemini,yes,5,5,none,no
+77,chatgpt,yes,5,5,none,no
+77,muse,yes,5,5,none,no
+78,gemini,yes,5,5,none,yes
+78,chatgpt,yes,4,4,Missing sentence break. दो फ़र्श → दो। फ़र्श and ⁧دو فرش⁩ → ⁧دو۔ فرش⁩,yes
+78,muse,yes,5,5,none,yes
+79,gemini,yes,5,5,none,no
+79,chatgpt,yes,5,5,none,no
+79,muse,yes,5,5,none,no
+80,gemini,yes,5,5,none,no
+80,chatgpt,yes,5,5,none,no
+80,muse,yes,5,5,none,no
+81,gemini,yes,5,5,none,no
+81,chatgpt,yes,5,5,none,no
+81,muse,yes,5,5,none,no
+82,gemini,yes,5,5,none,no
+82,chatgpt,yes,5,5,none,no
+82,muse,yes,5,5,none,no
+83,gemini,yes,5,5,none,no
+83,chatgpt,yes,5,5,none,no
+83,muse,yes,5,5,none,no
+84,gemini,yes,5,5,none,no
+84,chatgpt,yes,5,5,none,no
+84,muse,yes,5,5,none,no
+85,gemini,yes,5,5,none,no
+85,chatgpt,yes,5,4,none,no
+85,muse,yes,5,5,none,no
+86,gemini,yes,5,5,none,no
+86,chatgpt,yes,5,5,none,no
+86,muse,yes,5,5,none,no
+87,gemini,yes,5,5,none,no
+87,chatgpt,yes,5,5,none,no
+87,muse,yes,5,5,none,no
+88,gemini,yes,5,5,none,no
+88,chatgpt,yes,5,5,none,no
+88,muse,yes,5,5,none,no
+89,gemini,yes,5,5,none,no
+89,chatgpt,yes,5,5,none,no
+89,muse,yes,5,5,none,no
+90,gemini,yes,5,5,none,no
+90,chatgpt,yes,5,5,none,no
+90,muse,yes,5,5,none,no
+91,gemini,yes,5,5,none,no
+91,chatgpt,yes,5,5,none,no
+91,muse,yes,5,5,none,no
+92,gemini,yes,5,5,none,no
+92,chatgpt,yes,5,5,none,no
+92,muse,yes,5,5,none,no
+93,gemini,yes,5,5,none,no
+93,chatgpt,yes,5,5,none,no
+93,muse,yes,5,5,none,no
+94,gemini,yes,5,5,none,no
+94,chatgpt,yes,5,5,none,no
+94,muse,yes,5,5,none,no
+95,gemini,yes,5,5,none,no
+95,chatgpt,yes,5,5,none,no
+95,muse,yes,5,5,none,no
+96,gemini,yes,5,5,none,no
+96,chatgpt,yes,5,5,none,no
+96,muse,yes,5,5,none,no
+97,gemini,yes,5,5,none,no
+97,chatgpt,yes,5,5,none,no
+97,muse,yes,5,5,none,no
+98,gemini,yes,5,5,none,no
+98,chatgpt,yes,5,5,none,no
+98,muse,yes,5,5,none,no
+99,gemini,yes,5,5,none,no
+99,chatgpt,yes,5,5,none,no
+99,muse,yes,5,5,none,no
+100,gemini,yes,5,5,none,no
+100,chatgpt,yes,5,5,none,no
+100,muse,yes,5,5,none,no
+101,gemini,yes,5,5,none,no
+101,chatgpt,yes,5,5,none,no
+101,muse,yes,5,5,none,no
+102,gemini,yes,5,5,none,yes
+102,chatgpt,yes,4,4,Missing sentence break. है ठंडी → है। ठंडी and ⁧ہے ٹھنڈی⁩ → ⁧ہے۔ ٹھنڈی⁩,yes
+102,muse,yes,5,5,none,yes
+103,gemini,yes,5,5,none,no
+103,chatgpt,yes,5,5,none,no
+103,muse,yes,5,5,none,no
+104,gemini,yes,5,5,none,no
+104,chatgpt,yes,5,5,none,no
+104,muse,yes,5,5,none,no
+105,gemini,yes,5,5,none,no
+105,chatgpt,yes,5,5,none,no
+105,muse,yes,5,5,none,no
+106,gemini,yes,5,5,none,no
+106,chatgpt,yes,5,5,none,no
+106,muse,yes,5,5,none,no
+107,gemini,yes,5,5,none,no
+107,chatgpt,yes,5,5,none,no
+107,muse,yes,5,5,none,no
+108,gemini,yes,5,5,none,no
+108,chatgpt,yes,5,5,none,no
+108,muse,yes,5,5,none,no
+109,gemini,yes,5,5,none,no
+109,chatgpt,yes,5,5,none,no
+109,muse,yes,5,5,none,no
+110,gemini,yes,5,5,none,no
+110,chatgpt,yes,5,5,none,no
+110,muse,yes,5,5,none,no
+111,gemini,yes,5,5,none,no
+111,chatgpt,yes,5,5,none,no
+111,muse,yes,5,5,none,no
+112,gemini,yes,5,5,none,no
+112,chatgpt,yes,5,5,none,no
+112,muse,yes,5,5,none,no
+113,gemini,yes,5,5,none,no
+113,chatgpt,yes,5,5,none,no
+113,muse,yes,5,5,none,no
+114,gemini,yes,5,5,none,no
+114,chatgpt,yes,5,5,none,no
+114,muse,yes,5,5,none,no
+115,gemini,yes,5,5,none,no
+115,chatgpt,yes,5,5,none,no
+115,muse,yes,5,5,none,no
+116,gemini,yes,5,5,none,no
+116,chatgpt,yes,5,5,none,no
+116,muse,yes,5,5,none,no
+117,gemini,yes,5,5,none,no
+117,chatgpt,yes,5,5,none,no
+117,muse,yes,5,5,none,no
+118,gemini,yes,5,5,none,no
+118,chatgpt,yes,5,5,none,no
+118,muse,yes,5,5,none,no
+119,gemini,yes,5,5,none,no
+119,chatgpt,yes,5,5,none,no
+119,muse,yes,5,5,none,no
+120,gemini,yes,5,5,none,no
+120,chatgpt,yes,5,5,none,no
+120,muse,yes,5,5,none,no
+121,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (شکشا, وکاس, یوجنا, آرمبھ)",no
+121,chatgpt,yes,5,2,none,no
+121,muse,yes,5,2,none,no
+122,gemini,no,3,5,"Devanagari has दोस्त (Urdu register), Perso-Arabic has دوست; Devanagari has दावतनामा (Urdu register), Perso-Arabic has دعوت نامہ",no
+122,chatgpt,yes,4,5,none,no
+122,muse,yes,3,5,none,no
+123,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (سپھلتا, پریشرم, اتینت, آوشیک)",no
+123,chatgpt,yes,5,2,none,no
+123,muse,yes,5,1,none,no
+124,gemini,yes,5,5,none,no
+124,chatgpt,yes,5,5,none,no
+124,muse,yes,4,5,none,no
+125,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (پستک, سماج, سمسیاؤں, ورنن)",no
+125,chatgpt,yes,5,2,none,no
+125,muse,yes,5,2,none,no
+126,gemini,yes,4,5,"Perso-Arabic has مصنف (Urdu register), Devanagari has मुसन्निफ़ (Urdu register); Perso-Arabic has معاشرے, Devanagari has मुआशरे",no
+126,chatgpt,yes,3,5,none,no
+126,muse,yes,3,5,none,no
+127,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (نیایالے, وشے, نرنے)",no
+127,chatgpt,yes,5,2,none,no
+127,muse,yes,5,2,none,no
+128,gemini,yes,5,5,none,no
+128,chatgpt,yes,5,5,none,no
+128,muse,yes,4,5,none,no
+129,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (پریاورن, رکشا, کرتویہ)",no
+129,chatgpt,yes,5,2,none,no
+129,muse,yes,5,1,none,no
+130,gemini,yes,5,5,none,no
+130,chatgpt,yes,5,5,none,no
+130,muse,yes,4,5,none,no
+131,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (ویگیانکوں, روگ, اپچار)",no
+131,chatgpt,yes,5,3,none,no
+131,muse,yes,5,2,none,no
+132,gemini,yes,4,5,"Perso-Arabic has سائنس دانوں (Urdu register), Devanagari has साइंसदानों (Urdu register)",no
+132,chatgpt,yes,4,5,none,no
+132,muse,yes,3,5,none,no
+133,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (متر, وواہ, نمنترن)",no
+133,chatgpt,yes,5,2,none,no
+133,muse,yes,5,2,none,no
+134,gemini,yes,4,5,"Devanagari has दोस्त, दावतनामा (Urdu register in Devanagari)",no
+134,chatgpt,yes,4,5,none,no
+134,muse,yes,4,5,none,no
+135,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (پرجا, سہایتا, دھن, دان)",no
+135,chatgpt,yes,4,3,none,no
+135,muse,yes,5,3,none,no
+136,gemini,yes,4,5,Devanagari has रिआया (missing nukta/vowel mark vs رعایا); Urdu register in Devanagari,no
+136,chatgpt,yes,3,4,none,no
+136,muse,yes,3,5,none,no
+137,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (پردھان منتری, بھاشن, شانتی, بل)",no
+137,chatgpt,yes,5,3,none,no
+137,muse,yes,5,2,none,no
+138,gemini,yes,4,5,"Perso-Arabic has وزیر اعظم, Devanagari has वज़ीर-ए-आज़म (izafat transliteration)",no
+138,chatgpt,yes,4,5,none,no
+138,muse,yes,3,5,none,no
+139,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (پرشن, پرنتو, اتر, سمبھو)",yes
+139,chatgpt,yes,3,2,Awkward in both. इसका उत्तर संभव है → इसका उत्तर देना संभव है and ⁧اس کا اتر سمبھو ہے⁩ → ⁧اس کا اتر دینا سمبھو ہے⁩,yes
+139,muse,yes,5,2,none,yes
+140,gemini,yes,5,5,none,yes
+140,chatgpt,yes,4,4,Slightly awkward in both. इसका जवाब मुमकिन है → इसका जवाब देना मुमकिन है and ⁧اس کا جواب ممکن ہے⁩ → ⁧اس کا جواب دینا ممکن ہے⁩,yes
+140,muse,yes,5,5,none,yes
+141,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (پراچین, کال, مارگ, یاترا)",no
+141,chatgpt,yes,5,3,none,no
+141,muse,yes,5,2,none,no
+142,gemini,yes,5,5,none,no
+142,chatgpt,yes,4,5,none,no
+142,muse,yes,4,5,none,no
+143,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (ہردے, کومل, پریم)",no
+143,chatgpt,yes,5,3,none,no
+143,muse,yes,5,2,none,no
+144,gemini,yes,4,5,"Devanagari has मुहब्बत (Urdu register), Perso-Arabic has محبت",no
+144,chatgpt,yes,5,5,none,no
+144,muse,yes,4,5,none,no
+145,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (چکتسک, روگی, وشرام, پرامرش)",no
+145,chatgpt,yes,5,2,none,no
+145,muse,yes,5,1,none,no
+146,gemini,yes,4,5,"Devanagari has हकीम (Urdu register), Perso-Arabic has حکیم",no
+146,chatgpt,yes,5,5,none,no
+146,muse,yes,4,5,none,no
+147,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (آکاش, پکشی, سوتنتر)",no
+147,chatgpt,yes,4,2,none,no
+147,muse,yes,5,2,none,no
+148,gemini,yes,5,5,none,no
+148,chatgpt,yes,5,5,none,no
+148,muse,yes,5,5,none,no
+149,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (دیش, جن سنکھیا, نرنتر)",no
+149,chatgpt,yes,5,3,none,no
+149,muse,yes,5,2,none,no
+150,gemini,yes,5,5,none,no
+150,chatgpt,yes,4,5,none,no
+150,muse,yes,4,5,none,no
+151,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (گھٹنا, کارن, گیات)",no
+151,chatgpt,yes,5,3,none,no
+151,muse,yes,5,2,none,no
+152,gemini,yes,5,5,none,no
+152,chatgpt,yes,4,5,none,no
+152,muse,yes,3,5,none,no
+153,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (ماتا, پتا, سیوا, سنتان, دھرم)",no
+153,chatgpt,yes,5,3,none,no
+153,muse,yes,5,3,none,no
+154,gemini,yes,5,5,none,no
+154,chatgpt,yes,4,5,none,no
+154,muse,yes,3,5,none,no
+155,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (کوی, پرکرتی, سندرتا, کویتا)",no
+155,chatgpt,yes,5,3,none,no
+155,muse,yes,5,2,none,no
+156,gemini,yes,5,5,none,no
+156,chatgpt,yes,5,5,none,no
+156,muse,yes,4,5,none,no
+157,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (یدھ, پشچات, نگر, کیول, وناش)",no
+157,chatgpt,yes,5,2,none,no
+157,muse,yes,5,1,none,no
+158,gemini,yes,5,5,none,no
+158,chatgpt,yes,5,5,none,no
+158,muse,yes,5,5,none,no
+159,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (شکشک, چھاتروں, سمے, مہتو)",no
+159,chatgpt,yes,5,2,none,no
+159,muse,yes,5,2,none,no
+160,gemini,yes,5,5,none,no
+160,chatgpt,yes,5,5,none,no
+160,muse,yes,4,5,none,no
+161,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (بھون, نرمان, ورش, پورو)",no
+161,chatgpt,yes,5,2,none,no
+161,muse,yes,5,2,none,no
+162,gemini,yes,5,5,none,no
+162,chatgpt,yes,3,5,none,no
+162,muse,yes,3,5,none,no
+163,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (نردھن, ویکتی, سہایتا, پنیہ, کاریہ)",no
+163,chatgpt,yes,5,2,none,no
+163,muse,yes,5,1,none,no
+164,gemini,yes,5,5,none,no
+164,chatgpt,yes,4,5,none,no
+164,muse,yes,4,5,none,no
+165,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (یاتری, راتری, تٹ)",no
+165,chatgpt,yes,5,3,none,no
+165,muse,yes,5,3,none,no
+166,gemini,yes,5,5,none,no
+166,chatgpt,yes,4,5,none,no
+166,muse,yes,4,5,none,no
+167,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (شترو, کشما)",no
+167,chatgpt,yes,5,3,none,no
+167,muse,yes,5,2,none,no
+168,gemini,yes,5,5,none,no
+168,chatgpt,yes,5,5,none,no
+168,muse,yes,5,5,none,no
+169,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (بھوجن, اپرانت, اتتھیوں, سنگیت, آنند)",no
+169,chatgpt,yes,5,2,none,no
+169,muse,yes,5,2,none,no
+170,gemini,yes,5,5,none,no
+170,chatgpt,yes,3,5,unsure — मौसीक़ी → मूसीक़ी for the dictionary pronunciation of ⁧موسیقی⁩. Both Devanagari forms occur in print.,no
+170,muse,yes,4,5,none,no
+171,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (سجھاؤ, اتم, وچار)",yes
+171,chatgpt,yes,4,2,Missing sentence break. है हम → है। हम and ⁧ہے ہم⁩ → ⁧ہے۔ ہم⁩,yes
+171,muse,yes,5,2,none,yes
+172,gemini,yes,5,5,none,yes
+172,chatgpt,yes,4,4,Missing sentence break. है हम → है। हम and ⁧ہے ہم⁩ → ⁧ہے۔ ہم⁩,yes
+172,muse,yes,4,5,none,yes
+173,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (کشیتر, جل, ابھاو, گمبھیر, سمسیا)",no
+173,chatgpt,yes,5,2,none,no
+173,muse,yes,5,1,none,no
+174,gemini,yes,5,5,none,no
+174,chatgpt,yes,4,5,none,no
+174,muse,yes,3,5,none,no
+175,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (ودوان, ویکتی, گیان, اہنکار)",no
+175,chatgpt,yes,4,2,none,no
+175,muse,yes,5,2,none,no
+176,gemini,yes,5,5,none,no
+176,chatgpt,yes,3,4,none,no
+176,muse,yes,3,5,none,no
+177,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (دیشوں, مدھیہ, مترتا, سمبندھ)",no
+177,chatgpt,yes,4,2,none,no
+177,muse,yes,5,2,none,no
+178,gemini,yes,5,5,none,no
+178,chatgpt,yes,5,5,none,no
+178,muse,yes,4,5,none,no
+179,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (سماچار, پتر, آشچریہ)",no
+179,chatgpt,yes,5,3,none,no
+179,muse,yes,5,2,none,no
+180,gemini,yes,4,5,"Devanagari has ताज्जुब (Urdu register), Perso-Arabic has تعجب",no
+180,chatgpt,yes,5,5,none,no
+180,muse,yes,4,5,none,no
+181,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (ایشور, وشواس, اچت)",yes
+181,chatgpt,yes,3,2,रखो सब → रखो। सब and ⁧رکھو سب⁩ → ⁧رکھو۔ سب⁩. उचित / ⁧اچت⁩ sounds awkward as reassurance.,yes
+181,muse,yes,5,2,none,yes
+182,gemini,yes,5,5,none,yes
+182,chatgpt,yes,3,3,रखो सब → रखो। सब and ⁧رکھو سب⁩ → ⁧رکھو۔ سب⁩. मुनासिब / ⁧مناسب⁩ sounds awkward as reassurance.,yes
+182,muse,yes,4,5,none,yes
+183,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (ستریوں, سمان, ادھیکار)",yes
+183,chatgpt,yes,4,2,Plural agreement for “equal rights” in the English gloss. मिलना चाहिए → मिलने चाहिएँ and ⁧ملنا چاہیے⁩ → ⁧ملنے چاہئیں⁩. Singular is possible for one right.,yes
+183,muse,yes,5,2,none,yes
+184,gemini,yes,4,5,Devanagari has चाहिएँ vs Perso-Arabic चाहिएं (vowel/anusvara mark difference),no
+184,chatgpt,yes,3,5,none,no
+184,muse,yes,2,5,none,no
+185,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (مکھ, پرسنتا, سپشٹ)",no
+185,chatgpt,yes,5,2,none,no
+185,muse,yes,5,1,none,no
+186,gemini,yes,4,5,"Devanagari has वाज़ेह (Urdu register), Perso-Arabic has واضح",no
+186,chatgpt,yes,4,5,none,no
+186,muse,yes,4,5,none,no
+187,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (وایو, پردوشن, سواستھیہ, ہانی)",no
+187,chatgpt,yes,5,2,none,no
+187,muse,yes,5,1,none,no
+188,gemini,yes,5,5,none,no
+188,chatgpt,yes,3,3,हवाई आलूदगी / ⁧ہوائی آلودگی⁩ sounds unusual for air pollution. No spelling error.,no
+188,muse,yes,3,5,none,no
+189,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (مرتیو, ستیہ)",no
+189,chatgpt,yes,5,2,none,no
+189,muse,yes,5,2,none,no
+190,gemini,yes,5,5,none,no
+190,chatgpt,yes,5,5,none,no
+190,muse,yes,5,5,none,no
+191,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (بھاشا, ساہتیہ, گرو)",no
+191,chatgpt,yes,5,2,none,no
+191,muse,yes,5,2,none,no
+192,gemini,yes,5,5,none,no
+192,chatgpt,yes,4,5,none,no
+192,muse,yes,4,5,none,no
+193,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (سیناپتی, سینکوں, آدیش)",no
+193,chatgpt,yes,5,3,none,no
+193,muse,yes,5,2,none,no
+194,gemini,yes,5,5,none,no
+194,chatgpt,yes,4,5,none,no
+194,muse,yes,3,5,none,no
+195,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (پریکشا, پرینام, سپتاہ, گھوشت)",no
+195,chatgpt,yes,5,2,none,no
+195,muse,yes,5,2,none,no
+196,gemini,yes,5,5,none,no
+196,chatgpt,yes,4,4,none,no
+196,muse,yes,4,5,none,no
+197,gemini,yes,5,1,"Perso-Arabic has منشیہ (corrupted/wrong transliteration of मनुष्य), کرودھ, نرنے",no
+197,chatgpt,yes,5,2,none,no
+197,muse,yes,5,2,none,no
+198,gemini,yes,5,5,none,no
+198,chatgpt,yes,5,5,none,no
+198,muse,yes,5,5,none,no
+199,gemini,yes,5,2,"Perso-Arabic uses Hindi/Sanskrit words (سوریاست, درشیہ, اتینت, منوہر)",no
+199,chatgpt,yes,5,2,none,no
+199,muse,yes,5,1,none,no
+200,gemini,yes,4,5,"Devanagari has ग़ुरूब-ए-आफ़ताब (Urdu izafat/vowel mark), Perso-Arabic has غروب آفتاب",no
+200,chatgpt,yes,3,5,none,no
+200,muse,yes,2,5,none,no
